@@ -1,0 +1,24 @@
+[
+  {
+    "screenId": "3e7b0a0b6d264c0689c8fc8c2a87b469",
+    "title": "Game Settings - PulseRail Lite",
+    "htmlFile": "3e7b0a0b6d264c0689c8fc8c2a87b469.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sXzU0OGVjMWJkMTIwYTRiY2ZiNTk1MGFlYTMzNDk4ZjZjEgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxNTcyMzgxMzA2NDY4MDA5OTQ2NQ&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/pulserail-lite-c5dc2904/stitch/3e7b0a0b6d264c0689c8fc8c2a87b469.html",
+    "surfaceIds": [
+      "SURF_GAME_SETTINGS"
+    ]
+  },
+  {
+    "screenId": "ce32c50430234ddd9011eedec449cbf1",
+    "title": "Gameplay - PulseRail Lite",
+    "htmlFile": "ce32c50430234ddd9011eedec449cbf1.html",
+    "deviceType": "DESKTOP",
+    "htmlUrl": "https://contribution.usercontent.google.com/download?c=CgthaWRhX2NvZGVmeBJ8Eh1hcHBfY29tcGFuaW9uX2dlbmVyYXRlZF9maWxlcxpbCiVodG1sX2E5NjdkODhjNjZkMDRiZWM4ZDFkZGFjYTBmOTFkMmQ5EgsSBxCN19Wi9xcYAZIBJAoKcHJvamVjdF9pZBIWQhQxNTcyMzgxMzA2NDY4MDA5OTQ2NQ&filename=&opi=96797242",
+    "localHtml": "/Users/setrox/projects/pulserail-lite-c5dc2904/stitch/ce32c50430234ddd9011eedec449cbf1.html",
+    "surfaceIds": [
+      "SURF_GAMEPLAY"
+    ]
+  }
+]

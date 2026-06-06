@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Game Settings - PulseRail Lite</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Sora:wght@600;800&amp;family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container-low": "#151d1d",
+                        "secondary-container": "#ffbf00",
+                        "on-primary-container": "#007070",
+                        "surface-dim": "#0d1515",
+                        "outline": "#839493",
+                        "on-background": "#dbe4e3",
+                        "on-error": "#690005",
+                        "primary": "#ffffff",
+                        "on-tertiary-fixed-variant": "#810081",
+                        "tertiary": "#ffffff",
+                        "surface-container": "#192121",
+                        "background": "#0d1515",
+                        "on-primary-fixed": "#002020",
+                        "surface-container-high": "#232c2b",
+                        "secondary-fixed": "#ffdfa0",
+                        "inverse-surface": "#dbe4e3",
+                        "surface-bright": "#323b3b",
+                        "on-error-container": "#ffdad6",
+                        "secondary": "#ffe2ab",
+                        "on-tertiary-fixed": "#380038",
+                        "on-secondary": "#402d00",
+                        "inverse-on-surface": "#293232",
+                        "surface-variant": "#2e3636",
+                        "on-surface-variant": "#b9cac9",
+                        "surface-container-highest": "#2e3636",
+                        "on-secondary-container": "#6d5000",
+                        "tertiary-container": "#ffd7f5",
+                        "surface": "#0d1515",
+                        "primary-container": "#00fbfb",
+                        "on-surface": "#dbe4e3",
+                        "on-primary": "#003737",
+                        "primary-fixed": "#00fbfb",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed-variant": "#5c4300",
+                        "on-tertiary-container": "#b300b3",
+                        "primary-fixed-dim": "#00dddd",
+                        "on-primary-fixed-variant": "#004f4f",
+                        "tertiary-fixed-dim": "#ffabf3",
+                        "on-secondary-fixed": "#261a00",
+                        "inverse-primary": "#006a6a",
+                        "surface-tint": "#00dddd",
+                        "outline-variant": "#3a4a49",
+                        "surface-container-lowest": "#071010",
+                        "error-container": "#93000a",
+                        "tertiary-fixed": "#ffd7f5",
+                        "secondary-fixed-dim": "#fbbc00",
+                        "on-tertiary": "#5b005b"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    spacing: {
+                        "sm": "12px",
+                        "lg": "48px",
+                        "xl": "80px",
+                        "base": "8px",
+                        "xs": "4px",
+                        "gutter": "24px",
+                        "margin-desktop": "64px",
+                        "md": "24px",
+                        "margin-mobile": "16px"
+                    },
+                    fontFamily: {
+                        "body-md": ["Inter", "sans-serif"],
+                        "display-lg": ["Sora", "sans-serif"],
+                        "headline-md": ["Sora", "sans-serif"],
+                        "body-lg": ["Inter", "sans-serif"],
+                        "label-md": ["JetBrains Mono", "monospace"],
+                        "display-lg-mobile": ["Sora", "sans-serif"],
+                        "label-sm": ["JetBrains Mono", "monospace"]
+                    },
+                    fontSize: {
+                        "body-md": ["16px", { lineHeight: "1.5", fontWeight: "400" }],
+                        "display-lg": ["48px", { lineHeight: "1.1", letterSpacing: "-0.02em", fontWeight: "800" }],
+                        "headline-md": ["24px", { lineHeight: "1.3", fontWeight: "600" }],
+                        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+                        "label-md": ["14px", { lineHeight: "1.4", letterSpacing: "0.05em", fontWeight: "500" }],
+                        "display-lg-mobile": ["32px", { lineHeight: "1.2", fontWeight: "800" }],
+                        "label-sm": ["12px", { lineHeight: "1.4", fontWeight: "500" }]
+                    }
+                }
+            }
+        };
+    </script>
+<style>
+        /* Custom utilities for arcade aesthetic */
+        .arcade-btn-shimmer:hover {
+            position: relative;
+            overflow: hidden;
+        }
+        .arcade-btn-shimmer:hover::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.8), transparent);
+            transform: skewX(-20deg);
+            animation: shimmer 0.4s ease-in-out forwards;
+        }
+        @keyframes shimmer {
+            100% { left: 200%; }
+        }
+        .scanline {
+            background: linear-gradient(to bottom, transparent 50%, rgba(0,0,0,0.2) 51%);
+            background-size: 100% 4px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen font-body-md overflow-hidden selection:bg-primary-fixed selection:text-on-primary-fixed relative">
+<!-- Background Layer (Blurred Gameplay) -->
+<div class="fixed inset-0 z-0 bg-cover bg-center filter blur-[12px] scale-110" data-alt="A high-speed, futuristic cyberpunk racing scene viewed from a first-person perspective. The environment is dominated by dark, deep space tones and midnight navy. Streaks of intensely glowing neon cyan and amber light streak past, indicating extreme velocity. The overall aesthetic is heavily stylized, resembling a modern vaporwave arcade game with emissive light trails and geometric structures." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDLmkdMO7DfDrJwYnGXb5l8ENhbvQRNK9PbovPRVD1pU-qK-BRBobg83nJhCL8odNYEWv8D12sQ5IOrut0gDboCK1HqW1BRDkSdqPuAHC5HWoTIdrut5RkyratCa-YU4n96Hr_68_qo6TU-1cY3BzRvE-9Pys1HD2Fy3gSaMUI2x9FXkHJ8zwQbIlf6ywGkCDn2MLM7tn1KYH9do_gkJxyxFCmHJkJYkEDjA0gfL8I7MwdF9j8NOwc7PTq9tdo1fwWlc2dZdh8TG7Qq');">
+</div>
+<!-- Darkening Overlay to ensure modal pops -->
+<div class="fixed inset-0 z-0 bg-background/70 mix-blend-multiply"></div>
+<div class="fixed inset-0 z-0 scanline pointer-events-none opacity-30"></div>
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-gutter py-sm bg-surface-dim/40 dark:bg-surface-dim/40 backdrop-blur-md border-b border-primary-fixed/20 shadow-[0_0_15px_rgba(0,251,251,0.3)]">
+<div class="text-headline-md font-headline-md text-primary-fixed animate-pulse tracking-widest uppercase">
+            PULSERAIL LITE
+        </div>
+<div class="flex items-center gap-sm">
+<button aria-label="Pause" class="text-primary-fixed dark:text-primary-fixed-dim hover:bg-primary-fixed/10 hover:text-primary-fixed transition-all scale-95 active:brightness-125 p-xs rounded-DEFAULT">
+<span class="material-symbols-outlined text-[28px] font-bold" style="font-variation-settings: 'FILL' 1;">pause</span>
+</button>
+</div>
+</nav>
+<!-- Main Content Area / Overlay Modal -->
+<main class="relative z-20 flex items-center justify-center min-h-screen p-margin-mobile md:p-margin-desktop pt-xl pb-xl">
+<!-- Settings Modal (Glassmorphism Level 2) -->
+<div class="w-full max-w-lg bg-surface/60 backdrop-blur-[20px] border border-primary-fixed/30 rounded-DEFAULT shadow-[0_0_40px_rgba(0,251,251,0.15)] flex flex-col relative overflow-hidden ring-1 ring-white/10">
+<!-- Technical Corner Accent -->
+<div class="absolute top-0 left-0 w-12 h-12 border-t-2 border-l-2 border-primary-fixed opacity-70 pointer-events-none"></div>
+<div class="absolute top-2 left-2 text-label-sm font-label-sm text-primary-fixed/50 select-none pointer-events-none">SYS_CFG</div>
+<!-- Header -->
+<div class="px-md pt-lg pb-sm border-b border-outline-variant/50">
+<h1 class="text-display-lg-mobile md:text-display-lg font-display-lg-mobile md:font-display-lg text-on-surface uppercase drop-shadow-[0_0_8px_rgba(255,255,255,0.3)]">
+                    SETTINGS
+                </h1>
+</div>
+<!-- Settings Content -->
+<div class="p-md flex flex-col gap-lg">
+<!-- Sliders Section -->
+<div class="flex flex-col gap-md">
+<!-- Speed Sensitivity Track -->
+<div class="flex flex-col gap-xs group">
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant group-hover:text-primary-fixed transition-colors uppercase">
+<span>SPEED SENSITIVITY</span>
+<span class="text-primary-fixed font-bold">80%</span>
+</div>
+<div class="flex gap-[4px] h-3 w-full cursor-pointer">
+<!-- Segmented Pulse Track (8/10 filled) -->
+<div class="flex-1 bg-primary-fixed shadow-[0_0_10px_rgba(0,251,251,0.8)] rounded-xs"></div>
+<div class="flex-1 bg-primary-fixed shadow-[0_0_10px_rgba(0,251,251,0.8)] rounded-xs"></div>
+<div class="flex-1 bg-primary-fixed shadow-[0_0_10px_rgba(0,251,251,0.8)] rounded-xs"></div>
+<div class="flex-1 bg-primary-fixed shadow-[0_0_10px_rgba(0,251,251,0.8)] rounded-xs"></div>
+<div class="flex-1 bg-primary-fixed shadow-[0_0_10px_rgba(0,251,251,0.8)] rounded-xs"></div>
+<div class="flex-1 bg-primary-fixed shadow-[0_0_10px_rgba(0,251,251,0.8)] rounded-xs"></div>
+<div class="flex-1 bg-primary-fixed shadow-[0_0_10px_rgba(0,251,251,0.8)] rounded-xs"></div>
+<div class="flex-1 bg-primary-fixed shadow-[0_0_10px_rgba(0,251,251,0.8)] rounded-xs"></div>
+<div class="flex-1 bg-surface-variant rounded-xs border border-outline-variant/30"></div>
+<div class="flex-1 bg-surface-variant rounded-xs border border-outline-variant/30"></div>
+</div>
+</div>
+<!-- SFX Volume Track -->
+<div class="flex flex-col gap-xs group">
+<div class="flex justify-between text-label-sm font-label-sm text-on-surface-variant group-hover:text-secondary-fixed transition-colors uppercase">
+<span>SFX VOLUME</span>
+<span class="text-secondary-fixed font-bold">MAX</span>
+</div>
+<div class="flex gap-[4px] h-3 w-full cursor-pointer">
+<!-- Segmented Pulse Track (10/10 filled, using secondary color) -->
+<div class="flex-1 bg-secondary-fixed shadow-[0_0_10px_rgba(255,223,160,0.6)] rounded-xs"></div>
+<div class="flex-1 bg-secondary-fixed shadow-[0_0_10px_rgba(255,223,160,0.6)] rounded-xs"></div>
+<div class="flex-1 bg-secondary-fixed shadow-[0_0_10px_rgba(255,223,160,0.6)] rounded-xs"></div>
+<div class="flex-1 bg-secondary-fixed shadow-[0_0_10px_rgba(255,223,160,0.6)] rounded-xs"></div>
+<div class="flex-1 bg-secondary-fixed shadow-[0_0_10px_rgba(255,223,160,0.6)] rounded-xs"></div>
+<div class="flex-1 bg-secondary-fixed shadow-[0_0_10px_rgba(255,223,160,0.6)] rounded-xs"></div>
+<div class="flex-1 bg-secondary-fixed shadow-[0_0_10px_rgba(255,223,160,0.6)] rounded-xs"></div>
+<div class="flex-1 bg-secondary-fixed shadow-[0_0_10px_rgba(255,223,160,0.6)] rounded-xs"></div>
+<div class="flex-1 bg-secondary-fixed shadow-[0_0_10px_rgba(255,223,160,0.6)] rounded-xs"></div>
+<div class="flex-1 bg-secondary-fixed shadow-[0_0_10px_rgba(255,223,160,0.6)] rounded-xs"></div>
+</div>
+</div>
+</div>
+<!-- Toggles Section -->
+<div class="flex flex-col border-t border-outline-variant/30 pt-sm">
+<label class="flex items-center justify-between cursor-pointer group py-xs">
+<span class="text-label-md font-label-md text-on-surface group-hover:text-primary-fixed transition-colors uppercase tracking-widest">
+                            SCREEN SHAKE
+                        </span>
+<!-- Custom Arcade Checkbox -->
+<div class="relative w-6 h-6 border-2 border-primary-fixed bg-primary-fixed/20 flex items-center justify-center shadow-[0_0_10px_rgba(0,251,251,0.2)] group-hover:bg-primary-fixed/40 transition-all rounded-sm overflow-hidden">
+<span class="material-symbols-outlined text-primary-fixed text-[20px] font-bold drop-shadow-[0_0_5px_rgba(0,251,251,1)]">close</span>
+</div>
+<input checked="" class="sr-only" type="checkbox"/>
+</label>
+</div>
+<!-- Controls Help Module -->
+<div class="bg-surface-container-low/80 border border-outline/20 p-sm rounded-DEFAULT flex flex-col gap-sm relative mt-sm">
+<div class="absolute -top-2 left-3 bg-surface-container-high px-2 text-[10px] text-secondary-fixed font-label-sm border border-outline/30 rounded-xs">INPUT_MATRIX</div>
+<div class="flex justify-between items-center text-label-sm font-label-sm text-on-surface-variant pt-2">
+<span class="uppercase">SWITCH LANES</span>
+<div class="flex items-center gap-2">
+<div class="flex gap-1">
+<span class="material-symbols-outlined text-[16px]">arrow_left</span>
+<span class="material-symbols-outlined text-[16px]">arrow_right</span>
+</div>
+<span class="text-outline text-[10px]">OR</span>
+<div class="flex gap-1">
+<span class="border border-outline/50 bg-surface-variant/50 px-2 py-0.5 rounded-sm text-primary-fixed shadow-[inset_0_0_5px_rgba(0,0,0,0.5)]">A</span>
+<span class="border border-outline/50 bg-surface-variant/50 px-2 py-0.5 rounded-sm text-primary-fixed shadow-[inset_0_0_5px_rgba(0,0,0,0.5)]">D</span>
+</div>
+</div>
+</div>
+<div class="h-[1px] w-full bg-gradient-to-r from-transparent via-outline-variant/50 to-transparent"></div>
+<div class="flex justify-between items-center text-label-sm font-label-sm text-on-surface-variant">
+<span class="uppercase">PAUSE SYSTEM</span>
+<div class="flex items-center gap-2">
+<span class="border border-outline/50 bg-surface-variant/50 px-2 py-0.5 rounded-sm text-secondary-fixed shadow-[inset_0_0_5px_rgba(0,0,0,0.5)]">P</span>
+<span class="text-outline text-[10px]">OR</span>
+<span class="border border-outline/50 bg-surface-variant/50 px-2 py-0.5 rounded-sm text-secondary-fixed shadow-[inset_0_0_5px_rgba(0,0,0,0.5)]">ESC</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Actions Footer -->
+<div class="p-md bg-surface-container-high/40 border-t border-outline-variant/30 flex flex-col sm:flex-row gap-sm items-center justify-end">
+<button class="w-full sm:w-auto px-lg py-sm border border-outline bg-transparent hover:bg-outline-variant/30 text-on-surface font-label-md text-label-md uppercase tracking-widest transition-all rounded-DEFAULT">
+                    BACK TO GAME
+                </button>
+<button class="w-full sm:w-auto px-lg py-sm border border-primary-fixed bg-primary-fixed/10 hover:bg-primary-fixed hover:text-on-primary-fixed text-primary-fixed font-label-md text-label-md uppercase tracking-widest transition-all rounded-DEFAULT shadow-[0_0_15px_rgba(0,251,251,0.2)] hover:shadow-[0_0_25px_rgba(0,251,251,0.6)] arcade-btn-shimmer flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">save</span>
+                    SAVE PREFERENCES
+                </button>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="fixed bottom-0 right-0 p-gutter z-30 flex flex-col items-end gap-1 bg-transparent pointer-events-none">
+<div class="flex gap-md pointer-events-auto">
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-secondary-fixed-dim hover:underline opacity-80 hover:opacity-100 transition-all uppercase tracking-widest" href="#">RECALIBRATE</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-secondary-fixed-dim hover:underline opacity-80 hover:opacity-100 transition-all uppercase tracking-widest" href="#">LEADERBOARD</a>
+<a class="text-label-sm font-label-sm text-on-surface-variant hover:text-secondary-fixed-dim hover:underline opacity-80 hover:opacity-100 transition-all uppercase tracking-widest" href="#">LOGOUT</a>
+</div>
+<div class="text-label-sm font-label-sm text-secondary-fixed-dim opacity-50 uppercase tracking-widest pointer-events-none mt-xs">
+            SYSTEM_STABLE // BUILT_FOR_SPEED
+        </div>
+</footer>
+</body></html>
